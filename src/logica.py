@@ -18,6 +18,7 @@ stopwords_ptBR = stopwords_data['stopwords_ptBR']
 stopwords_comentarios = stopwords_data['stopwords_comentarios']
 stopwords_iso = stopwords_data['stopwords_iso']
 all_stopwords = stopwords_data['all_stopwords']
+SEMENTE_DESEMPATE = 42
 
 def setup_server(input, output, session): 
     @reactive.Calc  
@@ -576,7 +577,16 @@ def setup_server(input, output, session):
         )
 
         df_ngrams.columns = ["Ngrama", "Frequência"]
-
+        # Ordena por frequência (decrescente). Entre n-gramas de mesma frequência,
+        # a ordem é sorteada com semente fixa: sem viés alfabético e sem depender da
+        # ordem interna do pandas, e o resultado é o mesmo a cada execução.
+        df_ngrams = (
+            df_ngrams
+            .sort_values("Ngrama")                              # base determinística
+            .sample(frac=1, random_state=SEMENTE_DESEMPATE)    # embaralha com semente
+            .sort_values("Frequência", ascending=False, kind="stable")
+            .reset_index(drop=True)
+        )
         return df_ngrams
     
     ########################

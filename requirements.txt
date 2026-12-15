@@ -1,9 +1,11 @@
 nltk
-pandas
+pandas==2.2.3
 shiny
 spacy==3.8.0
 https://github.com/explosion/spacy-models/releases/download/pt_core_news_md-3.8.0/pt_core_news_md-3.8.0-py3-none-any.whl
-matplotlib
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+matplotlib==3.9.4
 seaborn
-scikit-learn
 wordcloud
